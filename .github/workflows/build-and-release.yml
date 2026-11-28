@@ -1,0 +1,94 @@
+name: Build & Release NovaPlayer Pro APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+    tags: [ "v*" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Prepare Release Keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > app/release-keystore.jks
+            echo "STORE_PASS=$KEYSTORE_PASSWORD" >> $GITHUB_ENV
+            echo "ALIAS_NAME=$KEY_ALIAS" >> $GITHUB_ENV
+            echo "KEY_PASS=$KEY_PASSWORD" >> $GITHUB_ENV
+          else
+            keytool -genkeypair -v \
+              -keystore app/release-keystore.jks \
+              -storetype PKCS12 \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -alias novaplayer \
+              -storepass novaplayer123 \
+              -keypass novaplayer123 \
+              -dname "CN=NovaPlayer Pro, OU=Mobile, O=NovaPlayer, L=Tangier, S=TTAH, C=MA"
+            echo "STORE_PASS=novaplayer123" >> $GITHUB_ENV
+            echo "ALIAS_NAME=novaplayer" >> $GITHUB_ENV
+            echo "KEY_PASS=novaplayer123" >> $GITHUB_ENV
+          fi
+
+      - name: Build Debug and Signed Release APKs
+        env:
+          SIGNING_STORE_FILE: release-keystore.jks
+          SIGNING_STORE_PASSWORD: ${{ env.STORE_PASS }}
+          SIGNING_KEY_ALIAS: ${{ env.ALIAS_NAME }}
+          SIGNING_KEY_PASSWORD: ${{ env.KEY_PASS }}
+        run: |
+          gradle assembleDebug assembleRelease --no-daemon --stacktrace
+
+      - name: Rename Output APKs
+        run: |
+          mkdir -p release-artifacts
+          cp app/build/outputs/apk/release/app-release.apk release-artifacts/NovaPlayerPro-v2.0-release.apk
+          cp app/build/outputs/apk/debug/app-debug.apk release-artifacts/NovaPlayerPro-v2.0-debug.apk
+
+      - name: Upload APK Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: NovaPlayerPro-APKs
+          path: release-artifacts/*.apk
+
+      - name: Create GitHub Release with Downloadable APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('v2.0.{0}', github.run_number) }}
+          name: NovaPlayer Pro ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('v2.0.{0}', github.run_number) }}
+          body: |
+            ## NovaPlayer Pro v2.0 - Android APK
+            - **NovaPlayerPro-v2.0-release.apk**: النسخة الموقعة الجاهزة للتثبيت المباشر.
+            - **NovaPlayerPro-v2.0-debug.apk**: نسخة الاختبار والتطوير.
+          files: |
+            release-artifacts/NovaPlayerPro-v2.0-release.apk
+            release-artifacts/NovaPlayerPro-v2.0-debug.apk
+          draft: false
+          prerelease: false
