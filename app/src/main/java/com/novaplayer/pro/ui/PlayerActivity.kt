@@ -466,8 +466,7 @@ class PlayerActivity : AppCompatActivity(), PlayerGestureHelper.GestureCallback 
                             "Resolution: ${videoRes.ifBlank { "Auto" }}",
                             "Length: $dur",
                             "Decoder: ${prefs.decoderMode.label}"
-                        ).joinToString("
-")
+                        ).joinToString("\n")
                         AlertDialog.Builder(this)
                             .setTitle(R.string.video_info)
                             .setMessage(msg)
@@ -771,8 +770,7 @@ class PlayerActivity : AppCompatActivity(), PlayerGestureHelper.GestureCallback 
         if (seekStartPos < 0L) seekStartPos = exo.currentPosition
         val target = (seekStartPos + deltaMs).coerceIn(0L, exo.duration.coerceAtLeast(0L))
         val sign = if (deltaMs >= 0) "+" else "-"
-        showHud("${FormatUtils.formatDuration(target)}
-[$sign${FormatUtils.formatDuration(kotlin.math.abs(deltaMs))}]")
+        showHud("${FormatUtils.formatDuration(target)}\n[$sign${FormatUtils.formatDuration(kotlin.math.abs(deltaMs))}]")
         if (isFinal) {
             exo.seekTo(target)
             seekStartPos = -1L

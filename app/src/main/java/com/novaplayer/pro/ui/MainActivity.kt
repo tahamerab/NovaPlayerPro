@@ -289,8 +289,7 @@ class MainActivity : AppCompatActivity() {
             "Resolution: ${video.width} x ${video.height}",
             "Length: ${FormatUtils.formatDuration(video.durationMs)}",
             "Format: ${video.mimeType}"
-        ).joinToString("
-")
+        ).joinToString("\n")
         AlertDialog.Builder(this)
             .setTitle(R.string.video_info)
             .setMessage(info)
