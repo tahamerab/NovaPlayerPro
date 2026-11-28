@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NovaPlayer Pro</string>
+    <string name="folders">المجلدات</string>
+    <string name="all_videos">جميع الفيديوهات</string>
+    <string name="search">بحث</string>
+    <string name="view_and_sort">العرض والفرز</string>
+    <string name="tools">الأدوات</string>
+    <string name="private_folder">المجلد الخاص</string>
+    <string name="video_playlists">قوائم التشغيل</string>
+    <string name="create_playlist">إنشاء قائمة تشغيل جديدة</string>
+    <string name="playlist_name">اسم قائمة التشغيل</string>
+    <string name="add_to_playlist">إضافة إلى قائمة تشغيل</string>
+    <string name="move_to_private">نقل إلى المجلد الخاص</string>
+    <string name="added_to_private">تم النقل إلى المجلد الخاص</string>
+    <string name="removed_from_private">تمت الإزالة من المجلد الخاص</string>
+    <string name="media_manager">مدير الوسائط</string>
+    <string name="network_stream">بث شبكي</string>
+    <string name="app_theme">ثيم التطبيق</string>
+    <string name="settings">الإعدادات</string>
+    <string name="play">تشغيل</string>
+    <string name="share">مشاركة</string>
+    <string name="more">المزيد</string>
+    <string name="video_info">معلومات الفيديو</string>
+    <string name="videos_count">%1$d فيديو</string>
+    <string name="no_videos_found">لم يتم العثور على فيديوهات.</string>
+    <string name="permission_denied_message">يرجى منح إذن الوصول إلى الفيديوهات لعرض ملفاتك.</string>
+    <string name="no_recent_video">لا يوجد فيديو تم تشغيله مؤخراً.</string>
+    <string name="invalid_url">يرجى إدخال رابط بث صالح يبدأ بـ http:// أو https://</string>
+    <string name="select_decoder">اختيار مفكك التشفير</string>
+    <string name="playback_speed">سرعة التشغيل</string>
+    <string name="subtitles">الترجمة</string>
+    <string name="audio_tracks">المسارات الصوتية</string>
+    <string name="select_embedded_subtitle">اختيار ترجمة مدمجة</string>
+    <string name="open_external_subtitle">فتح ملف ترجمة خارجي (.srt/.vtt/.ass)</string>
+    <string name="disable_subtitles">إيقاف الترجمة</string>
+    <string name="subtitle_loaded">تم تحميل ملف الترجمة</string>
+    <string name="no_tracks_available">لا توجد مسارات متاحة</string>
+    <string name="equalizer">المعادل الصوتي (Equalizer)</string>
+    <string name="sleep_timer">مؤقت النوم</string>
+    <string name="subtitle_size">حجم خط الترجمة</string>
+    <string name="app_language">لغة التطبيق</string>
+    <string name="history_cleared">تم مسح سجل المشاهدة</string>
+    <string name="settings_reset">تمت إعادة ضبط الإعدادات</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_dark">#0B0F17</color>
+    <color name="bg_amoled">#000000</color>
+    <color name="surface_dark">#151C28</color>
+    <color name="folder_fill">#1D2636</color>
+    <color name="accent_blue">#2196F3</color>
+    <color name="accent_cyan">#00BCD4</color>
+    <color name="badge_red">#D32F2F</color>
+    <color name="text_primary">#F5F7FA</color>
+    <color name="text_secondary">#8C99AE</color>
+    <color name="overlay_scrim">#99000000</color>
+</resources>
